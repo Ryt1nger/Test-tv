@@ -1,0 +1,331 @@
+.episodes-page {
+  --bg-color: #010e21;
+  --text-main: #ffffff;
+  --text-secondary: #d9d9d9;
+  --text-muted: #e3e3e3;
+  --accent-color: #86dbff;
+  --border-subtle: rgba(255, 255, 255, 0.15);
+  --content-left: 136px;
+  --ui-scale: 0.9;
+}
+
+.episodes-page {
+  overflow-x: hidden;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: Inter, RobotoLocal, Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.episodes-page {
+  zoom: var(--ui-scale);
+}
+
+.episodes-page__inner {
+  position: relative;
+  min-height: 100vh;
+  padding: 57px 0 40px var(--content-left);
+}
+
+.episodes-page__title {
+  max-width: 650px;
+  margin: 0 0 45px;
+  color: var(--text-main);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.season-nav {
+  display: flex;
+  width: 1785px;
+  max-width: 100%;
+  height: 48px;
+  align-items: center;
+  gap: 48px;
+  margin-bottom: 35px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.season-tab {
+  position: relative;
+  padding-bottom: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 0.22s ease;
+}
+
+.season-tab::after {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-color);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform 0.22s ease,
+    opacity 0.22s ease;
+  content: '';
+}
+
+.season-tab:hover {
+  color: var(--text-main);
+}
+
+.season-tab.active {
+  color: var(--accent-color);
+}
+
+.season-tab.active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.episodes-wrapper {
+  position: relative;
+  width: calc(100% + var(--content-left));
+  margin-bottom: 27px;
+  margin-left: calc(-1 * var(--content-left));
+  padding: 6px 0 0 var(--content-left);
+  overflow: hidden;
+}
+
+.episodes-row {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 4px var(--content-left) 4px 0;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  transition: opacity 0.2s ease;
+}
+
+.episodes-row::-webkit-scrollbar {
+  display: none;
+}
+
+.episode-card--active {
+  width: 516px;
+  height: 505px;
+  flex: 0 0 516px;
+  padding: 32px;
+  border: 2px solid var(--accent-color);
+  border-radius: 12px;
+  background: rgba(134, 219, 255, 0.06);
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.18s ease;
+}
+
+.episode-card--active:active {
+  transform: scale(0.99);
+}
+
+.episode-card--active:hover {
+  background: rgba(134, 219, 255, 0.1);
+}
+
+.episode-active-title {
+  max-width: 466px;
+  margin: 0 0 24px;
+  color: var(--text-main);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.episode-active-desc {
+  max-width: 466px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.episode-card--compact {
+  display: flex;
+  width: 538px;
+  height: 190px;
+  flex: 0 0 538px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.18s ease;
+}
+
+.episode-card--compact:active {
+  transform: scale(0.99);
+}
+
+.episode-card--compact:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.episode-card--compact img {
+  width: 190px;
+  height: 190px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.episode-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 20px 24px;
+}
+
+.episode-card-title {
+  margin: 0 0 12px;
+  overflow: hidden;
+  color: var(--text-main);
+  font-family: Roboto, RobotoLocal, Arial, Helvetica, sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.episode-card-desc {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0.8;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.watch-section {
+  margin-top: 0;
+}
+
+.watch-title {
+  margin: 0 0 24px;
+  color: var(--text-main);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.watch-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.watch-btn {
+  display: flex;
+  height: 93px;
+  align-items: center;
+  padding: 12px 30px;
+  gap: 16px;
+  border: 2px solid #ffffff;
+  border-radius: 100px;
+  background: transparent;
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  white-space: nowrap;
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.18s ease;
+}
+
+.watch-btn:active {
+  transform: scale(0.98);
+}
+
+.watch-btn:hover,
+.watch-btn:focus-visible {
+  border-color: var(--accent-color);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--accent-color);
+  outline: 0;
+}
+
+.watch-btn:hover .btn-subtitle,
+.watch-btn:focus-visible .btn-subtitle {
+  color: var(--accent-color);
+  opacity: 1;
+}
+
+.watch-btn .btn-icon {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #d9d9d9;
+  color: #010e21;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.watch-btn .btn-icon--hd {
+  background: linear-gradient(135deg, #1a3a6e, #2d5a9e);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.watch-btn .btn-icon--comedy {
+  background: #f5a623;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.watch-btn .btn-icon--folder {
+  background: #e87e04;
+}
+
+.btn-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.btn-subtitle {
+  color: var(--text-secondary);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0.7;
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ход королевы — Просмотр</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/episodes.css" />
+  </head>
+  <body class="episodes-page">
+    <a class="back-button" href="./index.html" aria-label="Назад на главную">
+      <span aria-hidden="true"></span>
+    </a>
+
+    <div class="episodes-page__inner">
+      <h1 class="episodes-page__title" id="series-title">Ход королевы</h1>
+
+      <nav class="season-nav" aria-label="Сезоны">
+        <div class="season-tab active">1 сезон</div>
+        <div class="season-tab">2 сезон</div>
+        <div class="season-tab">3 сезон</div>
+        <div class="season-tab">4 сезон</div>
+        <div class="season-tab">5 сезон</div>
+      </nav>
+
+      <div class="episodes-wrapper">
+        <div class="episodes-row" id="carousel"></div>
+      </div>
+
+      <section class="watch-section">
+        <h2 class="watch-title">Где можно посмотреть</h2>
+        <div class="watch-buttons" id="watch-sources"></div>
+      </section>
+    </div>
+
+    <div class="bottom-depth-fade" aria-hidden="true"></div>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/tebox.js"></script>
+    <script src="./js/transitions.js"></script>
+    <script src="./js/mockData.js"></script>
+    <script src="./js/episodes.js"></script>
+    <script src="./js/bottomFade.js"></script>
+  </body>
+</html>

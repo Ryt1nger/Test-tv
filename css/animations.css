@@ -1,0 +1,147 @@
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 280ms var(--ease-out);
+  --transition-page: 380ms var(--ease-out);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html:not(.is-ready) body {
+  opacity: 0;
+}
+
+html.is-ready body {
+  opacity: 1;
+  transition: opacity var(--transition-page);
+}
+
+html.is-leaving body {
+  opacity: 0;
+  transition: opacity var(--transition-page);
+}
+
+html.is-ready .movie-page,
+html.is-ready .page {
+  animation: page-enter 0.55s var(--ease-out) both;
+}
+
+html.is-ready .hero__poster {
+  animation: fade-up 0.6s var(--ease-out) 0.05s both;
+}
+
+html.is-ready .hero__info {
+  animation: fade-up 0.6s var(--ease-out) 0.1s both;
+}
+
+html.is-ready .hero__actions {
+  animation: fade-up 0.6s var(--ease-out) 0.16s both;
+}
+
+html.is-ready .content-section,
+html.is-ready .watch-section {
+  animation: fade-in 0.55s var(--ease-out) both;
+}
+
+html.is-ready .content-section:nth-of-type(1),
+html.is-ready .watch-section {
+  animation-delay: 0.22s;
+}
+
+html.is-ready .content-section:nth-of-type(2) {
+  animation-delay: 0.3s;
+}
+
+html.is-ready .main-title {
+  animation: fade-up 0.55s var(--ease-out) 0.04s both;
+}
+
+html.is-ready .season-nav {
+  animation: fade-up 0.55s var(--ease-out) 0.1s both;
+}
+
+html.is-ready .episodes-wrapper {
+  animation: fade-up 0.55s var(--ease-out) 0.16s both;
+}
+
+@keyframes page-enter {
+  from {
+    transform: translateY(10px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-overlay-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
