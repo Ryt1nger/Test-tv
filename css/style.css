@@ -151,10 +151,6 @@ img {
     outline-color var(--transition);
 }
 
-.page-home .back-button {
-  display: none;
-}
-
 .back-button:active {
   transform: scale(0.94);
 }
